@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="home.css?v=20261209d">
+<link rel="stylesheet" href="home.css?v=20261215a">
 <script>
   // Progressive enhancement flag + theme restore (runs before first paint).
   (function () {
@@ -1101,6 +1101,21 @@
 </main>
 
 <!-- ===================== FLOATING NOTE: looking for full-time roles ===================== -->
+<!-- ===================== RESEARCH LOTTERY ===================== -->
+<button class="lotto-tab" id="lotto-tab" type="button" aria-haspopup="dialog" aria-controls="lotto">
+  <span class="lotto-tab-dice" aria-hidden="true">🎲</span><span class="lotto-tab-text">Research lottery<span>draw a flashcard</span></span>
+</button>
+<dialog class="lotto" id="lotto" aria-labelledby="lotto-name">
+  <div class="lotto-top"><p class="lotto-kicker">Research lottery · you drew</p><button class="lotto-close" id="lotto-close" type="button" aria-label="Close"><span aria-hidden="true">×</span></button></div>
+  <div class="lotto-card" id="lotto-card" aria-live="polite">
+    <h2 class="lotto-name" id="lotto-name" tabindex="-1"></h2>
+    <p class="lotto-venue" id="lotto-venue"></p>
+    <figure class="lotto-fig" id="lotto-fig" aria-hidden="true"></figure>
+    <p class="lotto-line" id="lotto-line"></p>
+    <p class="lotto-more" id="lotto-more"></p>
+  </div>
+  <div class="lotto-foot"><button class="lotto-btn lotto-btn--main" id="lotto-again" type="button">🎲 Draw another</button><a class="lotto-btn" id="lotto-read" href="#" target="_blank" rel="noopener">Read more →</a><span class="lotto-count" id="lotto-count"></span></div>
+</dialog>
 <aside class="hire-note" id="hire-note" data-note="hire" aria-label="Dylan is looking for full-time opportunities">
   <button class="hire-bubble" type="button" aria-expanded="false" aria-controls="hire-card" hidden>
     <span class="hire-bubble-face" aria-hidden="true">🥺</span><span class="hire-bubble-text">Hire me?</span>
@@ -1190,7 +1205,7 @@
   </div>
 </footer>
 
-<script src="home.js?v=20261209d" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="home.js?v=20261215a" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
 

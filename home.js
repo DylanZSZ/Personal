@@ -419,6 +419,92 @@
     });
   }
 
+  // ---------------------------------------------------------------- research lottery
+  // A floating tab deals one flashcard at random; no card repeats until all six have been seen.
+  (function () {
+    var tab = document.getElementById('lotto-tab'), box = document.getElementById('lotto');
+    if (!tab || !box || typeof box.showModal !== 'function') { if (tab) tab.style.display = 'none'; return; }
+    var V = '#7c3aed', G = '#0b8f66', R = '#d1495b', M = '#8a8296';
+    var t = function (x, y, s, fill, w, anchor) { return '<text x="' + x + '" y="' + y + '" font-size="13" font-weight="' + (w || 600) + '" fill="' + (fill || 'currentColor') + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; };
+    var svg = function (inner) { return '<svg viewBox="0 0 480 150" role="presentation">' + inner + '</svg>'; };
+    var dots = function (x0, n, fill) { var o = ''; for (var i = 0; i < n; i++) o += '<circle cx="' + (x0 + i * 26) + '" cy="70" r="9" fill="' + fill + '"/>'; return o; };
+    var cards = [
+      { name: 'OLIVE', emoji: '🫒', venue: 'Preprint, 2026 · project lead', url: '/olive/',
+        line: 'No KL needed. An on-policy student prefix plus a teacher intervention beats on-policy distillation.',
+        more: 'Let the student try, hand over to a stronger teacher mid-way, and train on what the teacher does next.',
+        fig: svg(dots(40, 6, V) + '<line x1="196" y1="30" x2="196" y2="112" stroke="' + M + '" stroke-width="2" stroke-dasharray="5 5"/>' + dots(222, 9, G) +
+          t(105, 36, 'student tries', V) + t(326, 36, 'teacher continues', G) + t(196, 132, 'hand over here', M, 500) +
+          '<path d="M222 96 H430" stroke="' + G + '" stroke-width="3"/>' + t(326, 118, 'train on this part', G, 700)) },
+      { name: 'GRAPE', emoji: '🍇', venue: 'NeurIPS 2025 · Spotlight', url: 'https://dylanzsz.github.io/GRAPE',
+        line: 'A scalable data selection principle: choose the responses that disagree least with the model’s prior.',
+        more: 'For each instruction, gather candidate responses and keep the one the model already finds most likely.',
+        fig: svg(t(70, 30, 'one instruction', M, 500) + '<rect x="20" y="50" width="100" height="44" rx="10" fill="none" stroke="' + M + '" stroke-width="2"/>' + t(70, 77, 'question') +
+          [[150, 40, 0], [150, 150, 1], [150, 75, 0]].map(function (b, i) { var y = 30 + i * 36; return '<path d="M120 72 L190 ' + (y + 10) + '" stroke="' + M + '" stroke-width="1.5" fill="none"/><rect x="190" y="' + y + '" width="' + b[1] + '" height="20" rx="6" fill="' + (b[2] ? V : '#cfc5da') + '"/>' + t(200 + b[1], y + 15, b[2] ? 'fits the model best ✓' : 'response ' + 'ABC'[i], b[2] ? V : M, b[2] ? 700 : 500, 'start'); }).join('') +
+          t(265, 140, 'bar = how likely the model finds it', M, 500)) },
+      { name: 'PEAR', emoji: '🍐', venue: 'ICML 2026', url: 'https://arxiv.org/pdf/2602.01058',
+        line: 'Good SFT optimizes for SFT. Better SFT prepares for RL.',
+        more: 'Reweight the fine-tuning loss toward the tokens that matter once the model starts acting under its own policy in RL.',
+        fig: svg([18, 34, 12, 46, 24, 40, 14, 30].map(function (h, i) { return '<rect x="' + (40 + i * 34) + '" y="' + (96 - h) + '" width="22" height="' + h + '" rx="5" fill="' + (h > 28 ? G : '#cfc5da') + '"/>'; }).join('') +
+          '<line x1="30" y1="97" x2="312" y2="97" stroke="' + M + '" stroke-width="2"/>' + t(171, 122, 'loss weight per token', M, 500) +
+          '<path d="M326 70 H372" stroke="' + V + '" stroke-width="3"/><path d="M364 62 L374 70 L364 78" fill="none" stroke="' + V + '" stroke-width="3"/>' +
+          '<rect x="384" y="46" width="76" height="48" rx="12" fill="' + V + '"/>' + t(422, 75, 'RL', '#fff', 800) + t(422, 122, 'a better start', V, 700)) },
+      { name: 'Faulty Memory', emoji: '🧠', venue: 'NeurIPS 2026', url: '/faulty-memory/',
+        line: 'Useful memories become faulty when an LLM keeps rewriting them.',
+        more: 'Each rewrite of the agent’s lessons leaks a little usefulness. After many updates it can do worse than with no memory at all.',
+        fig: svg('<line x1="50" y1="20" x2="50" y2="112" stroke="' + M + '" stroke-width="2"/><line x1="50" y1="112" x2="450" y2="112" stroke="' + M + '" stroke-width="2"/>' +
+          '<line x1="50" y1="78" x2="450" y2="78" stroke="' + M + '" stroke-width="2" stroke-dasharray="6 6"/>' + t(446, 70, 'no memory', M, 500, 'end') +
+          '<path d="M50 70 C110 20, 170 26, 230 56 S 370 104, 450 102" fill="none" stroke="' + R + '" stroke-width="4"/>' +
+          t(150, 22, 'helps at first', G, 700) + t(390, 96, 'then hurts', R, 700, 'middle') + t(250, 136, 'memory updates →', M, 500)) },
+      { name: 'Diverse-SFT', emoji: '🌈', venue: 'Preprint, 2026 · Google internship', url: 'https://arxiv.org/pdf/2609.33780',
+        line: 'Same pool, same budget: pick fine-tuning traces whose reasoning routes differ.',
+        more: 'Diverse routes before RL give +16.9 points of pass@8 after RL on held-out environments. The selector is rule-based and runs on CPU.',
+        fig: svg('<circle cx="40" cy="72" r="10" fill="currentColor"/><circle cx="440" cy="72" r="10" fill="' + G + '"/>' + t(40, 106, 'problem') + t(440, 106, 'answer', G) +
+          '<path d="M50 72 C150 -10, 330 -10, 430 72" fill="none" stroke="' + V + '" stroke-width="4"/>' +
+          '<path d="M50 72 H430" fill="none" stroke="#c026d3" stroke-width="4"/>' +
+          '<path d="M50 72 C150 154, 330 154, 430 72" fill="none" stroke="#2350a8" stroke-width="4"/>' +
+          t(240, 28, 'route A ✓', V, 700) + t(240, 64, 'route B ✓', '#c026d3', 700) + t(240, 128, 'route C ✓', '#2350a8', 700)) },
+      { name: 'CausaLab', emoji: '🧪', venue: 'NeurIPS 2026 workshops', url: '/causal-lab-benchmark/',
+        line: 'Agents can predict without understanding, and they stop experimenting too soon.',
+        more: 'A synthetic lab where an agent must discover a hidden causal law the way a scientist would: intervene, observe, revise.',
+        fig: svg([['intervene', 90, V], ['observe', 240, '#2350a8'], ['revise', 390, G]].map(function (n) { return '<rect x="' + (n[1] - 58) + '" y="38" width="116" height="46" rx="23" fill="' + n[2] + '"/>' + t(n[1], 66, n[0], '#fff', 700); }).join('') +
+          '<path d="M150 61 H178" stroke="' + M + '" stroke-width="3"/><path d="M300 61 H328" stroke="' + M + '" stroke-width="3"/>' +
+          '<path d="M390 86 C390 132, 90 132, 90 90" fill="none" stroke="' + M + '" stroke-width="3" stroke-dasharray="6 6"/><path d="M82 100 L90 88 L98 100" fill="none" stroke="' + M + '" stroke-width="3"/>' +
+          t(240, 142, 'repeat until the law transfers', M, 500)) }
+    ];
+    var el = function (id) { return document.getElementById(id); };
+    var bag = [], seen = 0, timer = null;
+    var show = function (c) {
+      el('lotto-name').innerHTML = '<span class="lotto-emoji" aria-hidden="true">' + c.emoji + '</span>' + c.name;
+      el('lotto-venue').textContent = c.venue;
+      el('lotto-fig').innerHTML = c.fig;
+      el('lotto-line').textContent = c.line;
+      el('lotto-more').textContent = c.more;
+      el('lotto-read').href = c.url;
+    };
+    var draw = function () {
+      if (!bag.length) { bag = cards.slice(); for (var i = bag.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), x = bag[i]; bag[i] = bag[k]; bag[k] = x; } seen = 0; }
+      var pick = bag.pop(); seen++;
+      var card = el('lotto-card');
+      var land = function () {
+        show(pick);
+        el('lotto-count').textContent = seen + ' of ' + cards.length + ' seen';
+        card.classList.remove('is-dealt'); void card.offsetWidth; card.classList.add('is-dealt');
+      };
+      window.clearInterval(timer);
+      if (reduceMotion) { land(); return; }
+      var spins = 0;   // a short shuffle before the card lands
+      timer = window.setInterval(function () {
+        if (++spins > 7) { window.clearInterval(timer); land(); return; }
+        show(cards[Math.floor(Math.random() * cards.length)]);
+      }, 70);
+    };
+    tab.addEventListener('click', function () { if (!box.open) { box.showModal(); draw(); } });
+    el('lotto-again').addEventListener('click', draw);
+    el('lotto-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('close', function () { window.clearInterval(timer); });
+  })();
+
   // ---------------------------------------------------------------- floating sticky notes
   // Each note can be folded into a bubble and reopened; the choice is kept for the visit.
   // Default: open on wide screens (1100 px and up), folded on phones and tablets. A note marked data-after-hero stays folded

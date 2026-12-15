@@ -1889,3 +1889,58 @@ a.hero-meet-note { margin-left: 2px; font-weight: 500; }
 @media (min-width: 701px) and (max-width: 1100px) {
   .portrait.can-play .portrait-hint { font-size: 24px; top: -40px; left: 20px; rotate: -2deg; }
 }
+
+/* ============================================================
+   research lottery: a floating tab that deals one flashcard
+   ============================================================ */
+.lotto-tab {
+  position: fixed; right: 0; top: 44%; z-index: 49; display: none;
+  align-items: center; gap: 8px; padding: 12px 12px 12px 14px;
+  border: 0; border-radius: 16px 0 0 16px; cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #c026d3); color: #fff;
+  font: 700 14px/1.15 var(--sans, inherit); text-align: left;
+  box-shadow: 0 14px 30px -12px rgba(91, 38, 201, .7);
+  transition: translate .25s var(--ease-out, ease), padding .25s var(--ease-out, ease);
+}
+.js .lotto-tab { display: inline-flex; }
+.lotto-tab:hover, .lotto-tab:focus-visible { translate: -4px 0; padding-right: 18px; }
+.lotto-tab:focus-visible { outline: 3px solid var(--accent-3); outline-offset: 3px; }
+.lotto-tab-dice { font-size: 26px; line-height: 1; display: inline-block; animation: lotto-rock 3.6s ease-in-out infinite; }
+.lotto-tab-text span { display: block; font-weight: 500; font-size: 12px; opacity: .9; }
+@keyframes lotto-rock { 0%, 72%, 100% { rotate: 0deg; } 78% { rotate: -18deg; } 86% { rotate: 16deg; } 93% { rotate: -8deg; } }
+.menu-open .lotto-tab { visibility: hidden; }
+
+.lotto { width: min(560px, calc(100vw - 24px)); max-height: min(92vh, 92dvh); margin: auto; padding: 0; border: 0; border-radius: 22px;
+  background: var(--raised); color: var(--ink); box-shadow: 0 40px 110px -30px rgba(22, 15, 32, .75); overflow: auto; }
+.lotto::backdrop { background: rgba(22, 15, 32, .6); backdrop-filter: blur(3px); }
+.lotto[open] { animation: lotto-in .3s var(--ease-out, ease); }
+@keyframes lotto-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+.lotto-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 0 24px; }
+.lotto-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.lotto-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule-2); background: transparent; color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.lotto-close:hover { background: var(--accent-wash); }
+.lotto-card { padding: 8px 24px 6px; }
+.lotto-card.is-dealt { animation: lotto-flip .45s var(--ease-out, ease); }
+@keyframes lotto-flip { from { opacity: 0; transform: rotateX(-70deg) translateY(10px); } to { opacity: 1; transform: none; } }
+.lotto-name { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; font: 800 clamp(30px, 6vw, 40px)/1.05 var(--display); letter-spacing: -.03em; }
+.lotto-emoji { font-size: 1.05em; line-height: 1; }
+.lotto-venue { margin: 0 0 14px; font-size: 14px; color: var(--ink-3); }
+.lotto-fig { margin: 0 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); padding: 10px; }
+.lotto-fig svg { display: block; width: 100%; height: auto; }
+.lotto-fig text { font-family: var(--display); }
+.lotto-line { margin: 0 0 8px; font: 700 clamp(18px, 3.4vw, 21px)/1.35 var(--display); letter-spacing: -.01em; }
+.lotto-more { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.lotto-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 24px 18px; background: var(--raised); border-top: 1px solid var(--rule); margin-top: 14px; }
+.lotto-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--rule-2); background: transparent; color: var(--ink); font: 600 15px/1.2 inherit; text-decoration: none; cursor: pointer; }
+.lotto-btn:hover { background: var(--accent-wash); }
+.lotto-btn--main { border-color: transparent; background: linear-gradient(135deg, #7c3aed, #c026d3); color: #fff; }
+.lotto-btn--main:hover { background: linear-gradient(135deg, #6d28d9, #a21caf); }
+.lotto-count { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+.lotto :focus-visible { outline: 3px solid var(--accent-3); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .lotto-tab { top: auto; bottom: 96px; padding: 10px 10px 10px 12px; }
+  .lotto-tab-text { display: none; }
+  .lotto-count { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .lotto-tab-dice, .lotto[open], .lotto-card.is-dealt { animation: none !important; } }
+@media print { .lotto-tab, .lotto { display: none !important; } }
