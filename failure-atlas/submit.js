@@ -57,7 +57,7 @@
 
   // A long comment does not fit in a link. The copy starts and the tab opens inside the
   // same click so neither is blocked; the message is filled in once the copy settles.
-  const STUB = '_Replace this line with your comment: it was copied when you pressed the button, so paste it here. If pasting gives nothing, go back to the form and press "Copy as text"._';
+  const STUB = '_Replace this line with your comment: it was copied when you pressed the button, so paste it here. If pasting gives nothing, go back to the form and press the Copy button._';
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const d = read(); if (!d) return;
@@ -71,10 +71,10 @@
     const copying = long ? copy(text) : null;
     window.open(long ? base + encodeURIComponent(STUB) : link, '_blank', 'noopener');
     const pasted = long && await settle(copying);
-    const fallback = `Nothing opened? Press “Copy as text” and paste it into ${issuesLink}.`;
+    const fallback = `Nothing opened? Press the Copy button and paste it into ${issuesLink}.`;
     if (!long) say('GitHub opened in a new tab with your comment filled in. Read it over there, then press “Create”. ' + fallback);
     else if (pasted) say('Your comment is long, so it was copied for you. Paste it into the new issue that opened on GitHub, then press “Create”. ' + fallback);
-    else say(`Your comment is too long for a link, and copying it was blocked. Press “Copy as text”, then paste it into ${issuesLink}.`);
+    else say(`Your comment is too long for a link, and copying it was blocked. Press the Copy button, then paste it into ${issuesLink}.`);
   });
 
   // The tags look like buttons, so Enter should tick one rather than submit the form.

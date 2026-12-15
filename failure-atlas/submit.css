@@ -93,4 +93,5 @@ html.share-open{overflow:hidden}
 .share-dialog .rf-routes{margin:12px 0 0}
 @media(max-width:860px){.share-dialog .contribute-side{position:static}.rf-foot{margin-right:-30px;padding-right:30px}}
 @media(max-width:570px){.share-dialog .contribute-grid{padding:20px 18px 0}.rf-foot{margin:18px -18px 0;padding:12px 18px 14px}.rf-foot .rf-actions{display:flex;flex-wrap:nowrap;gap:10px}.rf-foot .rf-btn{width:auto;padding:11px 14px}.rf-foot #rf-post{flex:1}.rf-l{display:none}}
-
+@media(max-height:845px){.share-dialog .contribute-side{position:static}}
+@media(max-height:600px){.share-head{padding-top:12px;padding-bottom:10px}.share-head .eyebrow,.share-head p{display:none}.share-head h2{font-size:20px;margin:0}}
