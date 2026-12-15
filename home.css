@@ -1959,3 +1959,10 @@ a.hero-meet-note { margin-left: 2px; font-weight: 500; }
   .lotto-tab-dice { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .lotto-tab { animation: none !important; } }
+/* the tab sits bottom-centre on wide screens, clear of the headline and the two corner notes */
+@media (min-width: 701px) {
+  .lotto-tab { top: auto; right: auto; left: 50%; bottom: clamp(14px, 2vw, 26px); translate: -50% 0; border-radius: 999px; border: 3px solid #fff; padding: 12px 26px 12px 18px; }
+  .lotto-tab:hover, .lotto-tab:focus-visible { translate: -50% -4px; padding-right: 26px; }
+  .lotto-tab-text span { display: inline; margin-left: 8px; }
+  .lotto-tab::after { left: auto; right: -14px; top: -16px; rotate: 8deg; }
+}
