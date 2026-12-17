@@ -424,52 +424,72 @@
   (function () {
     var tab = document.getElementById('lotto-tab'), box = document.getElementById('lotto');
     if (!tab || !box || typeof box.showModal !== 'function') { if (tab) tab.style.display = 'none'; return; }
-    var V = '#7c3aed', G = '#0b8f66', R = '#d1495b', M = '#8a8296';
-    var t = function (x, y, s, fill, w, anchor) { return '<text x="' + x + '" y="' + y + '" font-size="13" font-weight="' + (w || 600) + '" fill="' + (fill || 'currentColor') + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; };
-    var svg = function (inner) { return '<svg viewBox="0 0 480 150" role="presentation">' + inner + '</svg>'; };
-    var dots = function (x0, n, fill) { var o = ''; for (var i = 0; i < n; i++) o += '<circle cx="' + (x0 + i * 26) + '" cy="70" r="9" fill="' + fill + '"/>'; return o; };
+    var V = '#7c3aed', G = '#0b8f66', R = '#d1495b', M = '#8a8296', L = '#d9d2e3';
+    // Each picture is a before/after pair: the grey side is the usual way, the coloured side is the takeaway.
+    var t = function (x, y, s, fill, w, anchor, size) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 14) + '" font-weight="' + (w || 600) + '" fill="' + (fill || 'currentColor') + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; };
+    var svg = function (inner) { return '<svg viewBox="0 0 480 190" role="presentation">' + inner + '</svg>'; };
+    var dots = function (x0, y, n, fill, gap) { var o = ''; for (var i = 0; i < n; i++) o += '<circle cx="' + (x0 + i * (gap || 24)) + '" cy="' + y + '" r="8" fill="' + fill + '"/>'; return o; };
+    var bar = function (x, base, h, w, fill) { return '<rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="6" fill="' + fill + '"/>'; };
+    var rowTag = function (y, s, fill) { return '<rect x="10" y="' + (y - 15) + '" width="118" height="24" rx="12" fill="' + fill + '"/>' + t(69, y + 2, s, '#fff', 700, 'middle', 12.5); };
+    var split = '<line x1="240" y1="14" x2="240" y2="176" stroke="' + L + '" stroke-width="2"/>';
     var cards = [
       { name: 'OLIVE', emoji: '🫒', venue: 'Preprint, 2026 · project lead', url: '/olive/',
         line: 'No KL needed. An on-policy student prefix plus a teacher intervention beats on-policy distillation.',
         more: 'Let the student try, hand over to a stronger teacher mid-way, and train on what the teacher does next.',
-        fig: svg(dots(40, 6, V) + '<line x1="196" y1="30" x2="196" y2="112" stroke="' + M + '" stroke-width="2" stroke-dasharray="5 5"/>' + dots(222, 9, G) +
-          t(105, 36, 'student tries', V) + t(326, 36, 'teacher continues', G) + t(196, 132, 'hand over here', M, 500) +
-          '<path d="M222 96 H430" stroke="' + G + '" stroke-width="3"/>' + t(326, 118, 'train on this part', G, 700)) },
+        fig: svg(rowTag(40, 'On-policy distill', M) + dots(150, 40, 12, L) +
+          [0, 3, 6, 9].map(function (n) { return t(162 + n * 24, 68, 'KL', M, 700, 'middle', 12); }).join('') + t(455, 68, '…', M) +
+          t(300, 88, 'match the teacher at every step', M, 500, 'middle', 13) +
+          '<line x1="10" y1="104" x2="470" y2="104" stroke="' + L + '" stroke-width="2"/>' +
+          rowTag(134, 'OLIVE', V) + dots(150, 134, 5, V) + '<line x1="258" y1="114" x2="258" y2="154" stroke="' + M + '" stroke-width="2" stroke-dasharray="4 4"/>' + dots(270, 134, 8, G) +
+          t(198, 164, 'student tries', V, 700, 'middle', 13) + t(354, 164, 'teacher takes over: train on this', G, 700, 'middle', 13) +
+          t(240, 184, 'no KL term · beats on-policy distillation', 'currentColor', 800, 'middle', 13)) },
       { name: 'GRAPE', emoji: '🍇', venue: 'NeurIPS 2025 · Spotlight', url: 'https://dylanzsz.github.io/GRAPE',
         line: 'A scalable data selection principle: choose the responses that disagree least with the model’s prior.',
-        more: 'For each instruction, gather candidate responses and keep the one the model already finds most likely.',
-        fig: svg(t(70, 30, 'one instruction', M, 500) + '<rect x="20" y="50" width="100" height="44" rx="10" fill="none" stroke="' + M + '" stroke-width="2"/>' + t(70, 77, 'question') +
-          [[150, 40, 0], [150, 150, 1], [150, 75, 0]].map(function (b, i) { var y = 30 + i * 36; return '<path d="M120 72 L190 ' + (y + 10) + '" stroke="' + M + '" stroke-width="1.5" fill="none"/><rect x="190" y="' + y + '" width="' + b[1] + '" height="20" rx="6" fill="' + (b[2] ? V : '#cfc5da') + '"/>' + t(200 + b[1], y + 15, b[2] ? 'fits the model best ✓' : 'response ' + 'ABC'[i], b[2] ? V : M, b[2] ? 700 : 500, 'start'); }).join('') +
-          t(265, 140, 'bar = how likely the model finds it', M, 500)) },
+        more: 'For each instruction, gather candidate responses and keep the one the model already finds most natural.',
+        fig: svg(t(240, 22, 'one instruction, three candidate responses', M, 500, 'middle', 13) +
+          [['Response A', 150, 0], ['Response B', 34, 1], ['Response C', 104, 0]].map(function (r, i) { var y = 40 + i * 42;
+            return '<rect x="14" y="' + y + '" width="452" height="34" rx="10" fill="' + (r[2] ? 'rgba(124,58,237,.12)' : 'none') + '" stroke="' + (r[2] ? V : L) + '" stroke-width="' + (r[2] ? 2.5 : 1.5) + '"/>' +
+              t(28, y + 22, r[0], r[2] ? V : 'currentColor', 700, 'start') + '<rect x="130" y="' + (y + 9) + '" width="' + r[1] + '" height="16" rx="5" fill="' + (r[2] ? V : R) + '"/>' +
+              t(452, y + 22, r[2] ? 'least disagreement → keep ✓' : 'drop ✗', r[2] ? V : M, 700, 'end', 13); }).join('') +
+          t(240, 182, 'bar length = how much the response disagrees with the model’s prior', M, 500, 'middle', 12.5)) },
       { name: 'PEAR', emoji: '🍐', venue: 'ICML 2026', url: 'https://arxiv.org/pdf/2602.01058',
         line: 'Good SFT optimizes for SFT. Better SFT prepares for RL.',
-        more: 'Reweight the fine-tuning loss toward the tokens that matter once the model starts acting under its own policy in RL.',
-        fig: svg([18, 34, 12, 46, 24, 40, 14, 30].map(function (h, i) { return '<rect x="' + (40 + i * 34) + '" y="' + (96 - h) + '" width="22" height="' + h + '" rx="5" fill="' + (h > 28 ? G : '#cfc5da') + '"/>'; }).join('') +
-          '<line x1="30" y1="97" x2="312" y2="97" stroke="' + M + '" stroke-width="2"/>' + t(171, 122, 'loss weight per token', M, 500) +
-          '<path d="M326 70 H372" stroke="' + V + '" stroke-width="3"/><path d="M364 62 L374 70 L364 78" fill="none" stroke="' + V + '" stroke-width="3"/>' +
-          '<rect x="384" y="46" width="76" height="48" rx="12" fill="' + V + '"/>' + t(422, 75, 'RL', '#fff', 800) + t(422, 122, 'a better start', V, 700)) },
+        more: 'Judge fine-tuning by what the model becomes after RL, and reweight the fine-tuning loss toward that.',
+        fig: svg(split + t(120, 24, 'Tuned for the SFT score', M, 700) + t(360, 24, 'Tuned to prepare for RL', V, 800) +
+          bar(60, 150, 96, 44, L) + bar(136, 150, 58, 44, M) + bar(300, 150, 84, 44, '#c9b1f2') + bar(376, 150, 98, 44, V) +
+          t(82, 168, 'after SFT', M, 500, 'middle', 12.5) + t(158, 168, 'after RL', M, 700, 'middle', 12.5) + t(322, 168, 'after SFT', M, 500, 'middle', 12.5) + t(398, 168, 'after RL', V, 800, 'middle', 12.5) +
+          t(158, 84, 'falls behind', M, 700, 'middle', 12.5) + t(398, 44, 'ends higher', V, 800, 'middle', 12.5) +
+          t(240, 186, 'bars are a sketch of the idea, not measured scores', M, 500, 'middle', 11.5)) },
       { name: 'Faulty Memory', emoji: '🧠', venue: 'NeurIPS 2026', url: '/faulty-memory/',
         line: 'Useful memories become faulty when an LLM keeps rewriting them.',
         more: 'Each rewrite of the agent’s lessons leaks a little usefulness. After many updates it can do worse than with no memory at all.',
-        fig: svg('<line x1="50" y1="20" x2="50" y2="112" stroke="' + M + '" stroke-width="2"/><line x1="50" y1="112" x2="450" y2="112" stroke="' + M + '" stroke-width="2"/>' +
-          '<line x1="50" y1="78" x2="450" y2="78" stroke="' + M + '" stroke-width="2" stroke-dasharray="6 6"/>' + t(446, 70, 'no memory', M, 500, 'end') +
-          '<path d="M50 70 C110 20, 170 26, 230 56 S 370 104, 450 102" fill="none" stroke="' + R + '" stroke-width="4"/>' +
-          t(150, 22, 'helps at first', G, 700) + t(390, 96, 'then hurts', R, 700, 'middle') + t(250, 136, 'memory updates →', M, 500)) },
+        fig: svg('<rect x="252" y="96" width="208" height="54" fill="rgba(209,73,91,.13)"/>' +
+          '<line x1="40" y1="20" x2="40" y2="150" stroke="' + M + '" stroke-width="2"/><line x1="40" y1="150" x2="460" y2="150" stroke="' + M + '" stroke-width="2"/>' +
+          '<line x1="40" y1="96" x2="460" y2="96" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6"/>' + t(456, 88, 'agent with no memory', 'currentColor', 700, 'end', 12.5) +
+          '<path d="M40 92 C90 30, 150 30, 200 62 S 320 132, 460 136" fill="none" stroke="' + R + '" stroke-width="5"/>' +
+          [100, 180, 260, 340, 420].map(function (x, i) { return '<line x1="' + x + '" y1="146" x2="' + x + '" y2="154" stroke="' + M + '" stroke-width="2"/>'; }).join('') +
+          t(118, 26, 'memory helps', G, 800) + t(452, 116, 'memory now hurts', R, 800, 'end') + t(18, 90, '↑', M) + t(250, 174, 'more LLM rewrites of the memory →', M, 600, 'middle', 13) +
+          t(24, 60, 'score', M, 500, 'middle', 11.5)) },
       { name: 'Diverse-SFT', emoji: '🌈', venue: 'ICLR 2027 · Google internship', url: 'https://arxiv.org/pdf/2609.33780',
         line: 'Same pool, same budget: pick fine-tuning traces whose reasoning routes differ.',
         more: 'Diverse routes before RL give +16.9 points of pass@8 after RL on held-out environments. The selector is rule-based and runs on CPU.',
-        fig: svg('<circle cx="40" cy="72" r="10" fill="currentColor"/><circle cx="440" cy="72" r="10" fill="' + G + '"/>' + t(40, 106, 'problem') + t(440, 106, 'answer', G) +
-          '<path d="M50 72 C150 -10, 330 -10, 430 72" fill="none" stroke="' + V + '" stroke-width="4"/>' +
-          '<path d="M50 72 H430" fill="none" stroke="#c026d3" stroke-width="4"/>' +
-          '<path d="M50 72 C150 154, 330 154, 430 72" fill="none" stroke="#2350a8" stroke-width="4"/>' +
-          t(240, 28, 'route A ✓', V, 700) + t(240, 64, 'route B ✓', '#c026d3', 700) + t(240, 128, 'route C ✓', '#2350a8', 700)) },
+        fig: svg(split + t(120, 24, 'Similar routes', M, 700) + t(360, 24, 'Different routes', V, 800) +
+          [[20, M, M, M, [0, 5, -5]], [260, V, '#c026d3', '#2350a8', [-34, 0, 34]]].map(function (p) { var x = p[0], o = '';
+            for (var n = 0; n < 3; n++) o += '<path d="M' + (x + 12) + ' 84 C' + (x + 50) + ' ' + (84 + p[4][n] * 1.7) + ', ' + (x + 100) + ' ' + (84 + p[4][n] * 1.7) + ', ' + (x + 138) + ' 84" fill="none" stroke="' + p[n + 1] + '" stroke-width="3.5"/>';
+            return o + '<circle cx="' + (x + 12) + '" cy="84" r="7" fill="currentColor"/><circle cx="' + (x + 138) + '" cy="84" r="7" fill="' + G + '"/>'; }).join('') +
+          bar(182, 150, 46, 40, M) + bar(422, 150, 104, 40, V) + t(202, 168, 'after RL', M, 600, 'middle', 12) + t(442, 168, 'after RL', V, 800, 'middle', 12) + t(442, 40, '+16.9', V, 800) +
+          t(88, 150, '3 traces, 1 idea', M, 600, 'middle', 12.5) + t(330, 150, '3 traces, 3 ideas', V, 700, 'middle', 12.5) +
+          t(240, 186, 'same problems, same number of traces', M, 500, 'middle', 12)) },
       { name: 'CausaLab', emoji: '🧪', venue: 'ICLR 2027', url: '/causal-lab-benchmark/',
         line: 'Agents can predict without understanding, and they stop experimenting too soon.',
         more: 'A synthetic lab where an agent must discover a hidden causal law the way a scientist would: intervene, observe, revise.',
-        fig: svg([['intervene', 90, V], ['observe', 240, '#2350a8'], ['revise', 390, G]].map(function (n) { return '<rect x="' + (n[1] - 58) + '" y="38" width="116" height="46" rx="23" fill="' + n[2] + '"/>' + t(n[1], 66, n[0], '#fff', 700); }).join('') +
-          '<path d="M150 61 H178" stroke="' + M + '" stroke-width="3"/><path d="M300 61 H328" stroke="' + M + '" stroke-width="3"/>' +
-          '<path d="M390 86 C390 132, 90 132, 90 90" fill="none" stroke="' + M + '" stroke-width="3" stroke-dasharray="6 6"/><path d="M82 100 L90 88 L98 100" fill="none" stroke="' + M + '" stroke-width="3"/>' +
-          t(240, 142, 'repeat until the law transfers', M, 500)) }
+        fig: svg(t(14, 24, 'What the agent can do', M, 600, 'start', 13) +
+          '<rect x="14" y="34" width="218" height="40" rx="10" fill="rgba(11,143,102,.13)" stroke="' + G + '" stroke-width="2"/>' + t(123, 59, '✓ predict the next result', G, 800, 'middle', 13.5) +
+          '<rect x="248" y="34" width="218" height="40" rx="10" fill="rgba(209,73,91,.12)" stroke="' + R + '" stroke-width="2"/>' + t(357, 59, '✗ state the causal law', R, 800, 'middle', 13.5) +
+          t(14, 104, 'Experiments it runs', M, 600, 'start', 13) + dots(26, 128, 4, V, 30) +
+          '<line x1="134" y1="108" x2="134" y2="150" stroke="' + R + '" stroke-width="3"/>' + t(140, 168, 'stops here', R, 800, 'start', 13) +
+          [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<circle cx="' + (164 + n * 30) + '" cy="128" r="8" fill="none" stroke="' + M + '" stroke-width="2" stroke-dasharray="3 3"/>'; }).join('') +
+          t(460, 168, 'still needed to pin the law down', M, 600, 'end', 13)) }
     ];
     var el = function (id) { return document.getElementById(id); };
     var bag = [], seen = 0, timer = null;
