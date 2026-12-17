@@ -455,7 +455,7 @@
           '<line x1="50" y1="78" x2="450" y2="78" stroke="' + M + '" stroke-width="2" stroke-dasharray="6 6"/>' + t(446, 70, 'no memory', M, 500, 'end') +
           '<path d="M50 70 C110 20, 170 26, 230 56 S 370 104, 450 102" fill="none" stroke="' + R + '" stroke-width="4"/>' +
           t(150, 22, 'helps at first', G, 700) + t(390, 96, 'then hurts', R, 700, 'middle') + t(250, 136, 'memory updates →', M, 500)) },
-      { name: 'Diverse-SFT', emoji: '🌈', venue: 'Preprint, 2026 · Google internship', url: 'https://arxiv.org/pdf/2609.33780',
+      { name: 'Diverse-SFT', emoji: '🌈', venue: 'ICLR 2027 · Google internship', url: 'https://arxiv.org/pdf/2609.33780',
         line: 'Same pool, same budget: pick fine-tuning traces whose reasoning routes differ.',
         more: 'Diverse routes before RL give +16.9 points of pass@8 after RL on held-out environments. The selector is rule-based and runs on CPU.',
         fig: svg('<circle cx="40" cy="72" r="10" fill="currentColor"/><circle cx="440" cy="72" r="10" fill="' + G + '"/>' + t(40, 106, 'problem') + t(440, 106, 'answer', G) +
@@ -463,7 +463,7 @@
           '<path d="M50 72 H430" fill="none" stroke="#c026d3" stroke-width="4"/>' +
           '<path d="M50 72 C150 154, 330 154, 430 72" fill="none" stroke="#2350a8" stroke-width="4"/>' +
           t(240, 28, 'route A ✓', V, 700) + t(240, 64, 'route B ✓', '#c026d3', 700) + t(240, 128, 'route C ✓', '#2350a8', 700)) },
-      { name: 'CausaLab', emoji: '🧪', venue: 'NeurIPS 2026 workshops', url: '/causal-lab-benchmark/',
+      { name: 'CausaLab', emoji: '🧪', venue: 'ICLR 2027', url: '/causal-lab-benchmark/',
         line: 'Agents can predict without understanding, and they stop experimenting too soon.',
         more: 'A synthetic lab where an agent must discover a hidden causal law the way a scientist would: intervene, observe, revise.',
         fig: svg([['intervene', 90, V], ['observe', 240, '#2350a8'], ['revise', 390, G]].map(function (n) { return '<rect x="' + (n[1] - 58) + '" y="38" width="116" height="46" rx="23" fill="' + n[2] + '"/>' + t(n[1], 66, n[0], '#fff', 700); }).join('') +
