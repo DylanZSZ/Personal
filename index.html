@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="home.css?v=20261215c">
+<link rel="stylesheet" href="home.css?v=20261218a">
 <script>
   // Progressive enhancement flag + theme restore (runs before first paint).
   (function () {
@@ -96,7 +96,7 @@
     <div class="dateline">
       <p class="eyebrow"><span class="nw">Ph.D. @ UIUC</span> <span class="sep" aria-hidden="true">/</span> <span class="nw">Language-model post-training</span></p>
       <div class="hero-badges">
-        <a class="hero-badge hero-badge--event" href="#neurips"><span class="blip" aria-hidden="true"></span> Presented at NeurIPS 2026 in Atlanta · papers and posters <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="hero-badge hero-badge--event hero-badge--win" href="#news"><span aria-hidden="true">🎉</span> Accepted: two papers I led are in at ICLR 2027 <span class="arr" aria-hidden="true">↓</span></a>
         <p class="hero-badge"><span class="blip" aria-hidden="true"></span> Open to Spring 2027 opportunities</p>
       </div>
     </div>
@@ -156,6 +156,7 @@
           <i class="fa-solid fa-location-dot hero-meet-ico" aria-hidden="true"></i>
           <div class="hero-meet-body">
             <p class="hero-meet-lead"><strong>I presented our papers at NeurIPS 2026 in Atlanta, <span class="nw">Dec&nbsp;9–13.</span> Thanks to everyone who stopped by!</strong> <a href="#find-me">Papers and posters&nbsp;↓</a></p>
+            <p class="hero-meet-win"><span class="win-chip">Accepted · ICLR 2027</span> Two papers I led: <a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Diverse-SFT</a> and <a href="https://arxiv.org/abs/2605.26029" target="_blank" rel="noopener">CausaLab</a>.&nbsp;🎉</p>
             <p class="hero-meet-k">Presented at NeurIPS 2026</p>
             <ul class="hero-meet-list">
               <li><a href="https://arxiv.org/abs/2605.12978" target="_blank" rel="noopener">Useful Memories Become Faulty When Continuously Updated by LLMs</a> <span class="hero-meet-note">poster</span></li>
@@ -175,6 +176,13 @@
       <aside class="hero-glance" aria-labelledby="glance-title">
         <p class="label" id="glance-title">At a glance</p>
         <dl class="glance">
+          <div class="glance-row glance-row--win">
+            <dt>Accepted</dt>
+            <dd>
+              <a class="glance-link" href="#news"><strong>Two papers</strong> at ICLR 2027</a>
+              <span class="glance-meta">Diverse-SFT · CausaLab · both led by me</span>
+            </dd>
+          </div>
           <div class="glance-row glance-row--event">
             <dt>Dec 2026</dt>
             <dd>
@@ -218,7 +226,7 @@
   <div class="wrap">
     <header class="sec-head reveal">
       <div class="sec-meta"><span class="sec-num" aria-hidden="true">01</span><span class="kicker">New research</span></div>
-      <h2 class="sec-title" id="new-title">Our newest work: OLIVE and <span class="nw">Diverse-SFT.</span> <em>Happy to chat.</em></h2>
+      <h2 class="sec-title" id="new-title">Our newest work: OLIVE and <span class="nw">Diverse-SFT,</span> <em>now accepted to ICLR&nbsp;2027.</em></h2>
       <p class="sec-dek">Two new projects on post-training. I’m always glad to talk about either one, or about <a class="tx-link" href="#find-me">the papers we presented at NeurIPS</a> in <a class="tx-link" href="#neurips">Atlanta</a>: reach me by <a class="tx-link" href="mailto:shizhuo2@illinois.edu">email</a> or on <a class="tx-link" href="https://x.com/dylan_works_" target="_blank" rel="noopener">Twitter</a>.</p>
     </header>
 
@@ -235,7 +243,7 @@
         </p>
       </article>
       <article class="lead-card reveal" style="--d:1" aria-labelledby="lead-2-t">
-        <p class="lead-meta"><span class="tag tag-blue">ICLR 2027 · Google internship paper</span><span class="lead-when">Accepted</span></p>
+        <p class="lead-meta"><span class="win-chip">Accepted · ICLR 2027</span><span class="lead-when">Google internship paper</span></p>
         <h3 id="lead-2-t">Diverse-SFT</h3>
         <p class="lead-full">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</p>
         <p class="lead-text">Verified solutions are not equally useful for preparing a model for reinforcement learning. From the same pool and the same budget, choosing fine-tuning traces whose reasoning routes differ, rather than traces with similar routes, gives <strong>+16.9 points of pass@8 after RL</strong> for OLMo3-7B on synthetic environments held out from fine-tuning. The selector is rule-based, runs on CPU, and needs no model calls.</p>
@@ -515,7 +523,7 @@
         </li>
         <li class="run-item">
           <span class="run-n" aria-hidden="true">04</span>
-          <span class="run-venue">ICLR 2027 · Google internship paper</span>
+          <span class="run-venue"><span class="win-chip">Accepted · ICLR 2027</span></span>
           <span class="run-title"><a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a></span>
           <span class="run-links"><a href="https://arxiv.org/pdf/2609.33780" target="_blank" rel="noopener">arXiv</a></span>
         </li>
@@ -628,13 +636,13 @@
             <p class="pub-authors">Haojin Wang*, <span class="me">Dylan Zhang*</span>, Huaibo Chen, Suhao Yu, Yihang Sun, Zhanyang Jin, Jiaying Ye, Dianqi Li, Prasanna Sattigeri, Kamal <span class="nw">Youcef-Toumi</span>, Hao Peng <span class="eq">(*equal contribution; Dylan Zhang is project lead)</span></p>
           </article>
           <article class="pub reveal">
-            <div class="pub-badges"><span class="badge badge-venue">ICLR 2027</span><span class="badge badge-pre">Google internship</span></div>
+            <div class="pub-badges"><span class="win-chip">Accepted · ICLR 2027</span><span class="badge badge-pre">Google internship</span></div>
             <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a></h3>
             <p class="pub-authors"><span class="me">Dylan Zhang</span>, Mingyuan Wu, Jinning Li</p>
           </article>
           <article class="pub reveal">
             <div class="pub-badges">
-              <span class="badge badge-venue">ICLR 2027</span><span class="badge badge-pre">NeurIPS 2026 workshops</span>
+              <span class="win-chip">Accepted · ICLR 2027</span><span class="badge badge-pre">NeurIPS 2026 workshops</span>
               <a class="badge badge-writeup" href="/causal-lab-benchmark/">Interactive write-up ↗</a>
               <a class="badge badge-writeup" href="/posters/causalab-iaeval-neurips2026-poster.pdf" target="_blank" rel="noopener">Poster ↗</a>
             </div>
@@ -742,7 +750,7 @@
       <li class="news-item is-hot reveal" data-cat="paper">
         <time class="news-date" datetime="2026-12">Dec 2026</time>
         <div class="news-body">
-          <span class="tag tag-rose">ICLR 2027 · Accepted</span>
+          <span class="win-chip">Accepted · ICLR 2027</span>
           <p>Two papers I led were accepted to <strong>ICLR 2027</strong>: <a href="https://arxiv.org/abs/2609.33780" target="_blank" rel="noopener">Selecting Diverse SFT Traces Improves <span class="nw">Post-RL</span> Generalization</a> (Diverse-SFT) and <a href="https://arxiv.org/abs/2605.26029" target="_blank" rel="noopener">CausaLab: A Scalable Environment for Interactive Causal Discovery Toward AI Scientists</a>.&nbsp;🎉</p>
         </div>
       </li>

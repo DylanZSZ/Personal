@@ -1966,3 +1966,16 @@ a.hero-meet-note { margin-left: 2px; font-weight: 500; }
   .lotto-tab-text span { display: inline; margin-left: 8px; }
   .lotto-tab::after { left: auto; right: -14px; top: -16px; rotate: 8deg; }
 }
+
+/* acceptance highlights */
+.win-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(135deg, #0b8f66, #0b6e4f); color: #fff; font: 700 12.5px/1.3 var(--sans, inherit); letter-spacing: .02em;
+  box-shadow: 0 6px 14px -8px rgba(11, 110, 79, .9); }
+.win-chip::before { content: '✓'; font-weight: 800; }
+.hero-badge--win { border-color: #0b8f66; background: color-mix(in srgb, #0b8f66 14%, transparent); color: var(--green); font-weight: 700; }
+.hero-badge--win:hover { border-color: #0b6e4f; background: color-mix(in srgb, #0b8f66 22%, transparent); }
+.hero-meet-win { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--green-wash); border: 1px solid color-mix(in srgb, #0b8f66 45%, transparent); font-weight: 600; line-height: 1.6; }
+.hero-meet-win .win-chip { margin-right: 6px; }
+.glance-row--win dt { color: var(--green); font-weight: 700; }
+.glance-row--win .glance-link strong { color: var(--green); }
+#new-title em { color: var(--green); }
